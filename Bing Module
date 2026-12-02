@@ -1,0 +1,82 @@
+┌──(kali㉿kali)-[~]
+└─$ recon-ng
+[*] Version check disabled.
+
+    _/_/_/    _/_/_/_/    _/_/_/    _/_/_/    _/      _/            _/      _/    _/_/_/
+   _/    _/  _/        _/        _/      _/  _/_/    _/            _/_/    _/  _/       
+  _/_/_/    _/_/_/    _/        _/      _/  _/  _/  _/  _/_/_/_/  _/  _/  _/  _/  _/_/_/
+ _/    _/  _/        _/        _/      _/  _/    _/_/            _/    _/_/  _/      _/ 
+_/    _/  _/_/_/_/    _/_/_/    _/_/_/    _/      _/            _/      _/    _/_/_/    
+
+
+                                          /\
+                                         / \\ /\
+    Sponsored by...               /\  /\/  \\V  \/\
+                                 / \\/ // \\\\\ \\ \/\
+                                // // BLACK HILLS \/ \\
+                               www.blackhillsinfosec.com
+
+                  ____   ____   ____   ____ _____ _  ____   ____  ____
+                 |____] | ___/ |____| |       |   | |____  |____ |
+                 |      |   \_ |    | |____   |   |  ____| |____ |____
+                                   www.practisec.com
+
+                      [recon-ng v5.1.2, Tim Tomes (@lanmaster53)]                       
+
+[4] Recon modules
+[1] Import modules
+[1] Discovery modules
+
+[recon-ng][default] > workspaces load Kio1
+[recon-ng][Kio1] > modules search 
+
+  Discovery
+  ---------
+    discovery/info_disclosure/interesting_files
+
+  Import
+  ------
+    import/nmap
+
+  Recon
+  -----
+    recon/domains-hosts/bing_domain_web
+    recon/domains-hosts/google_site_web
+    recon/domains-hosts/hackertarget
+    recon/domains-hosts/mx_spf_ip
+
+[recon-ng][Kio1] > modules load recon/domains-hosts/bing_domain_web
+[recon-ng][Kio1][bing_domain_web] > info
+
+      Name: Bing Hostname Enumerator
+    Author: Tim Tomes (@lanmaster53)
+   Version: 1.1
+
+Description:
+  Harvests hosts from Bing.com by using the 'site' search operator. Updates the 'hosts' table with the
+  results.
+
+Options:
+  Name    Current Value           Required  Description
+  ------  -------------           --------  -----------
+  SOURCE  https://jd-dev.online/  yes       source of input (see 'info' for details)
+
+Source Options:
+  default        SELECT DISTINCT domain FROM domains WHERE domain IS NOT NULL
+  <string>       string representing a single input
+  <path>         path to a file containing a list of inputs
+  query <sql>    database query returning one column of inputs
+
+[recon-ng][Kio1][bing_domain_web] > options unset SOURCE 
+SOURCE => None
+[recon-ng][Kio1][bing_domain_web] > optios set SOURCE bbc.com
+[!] Invalid command: optios set SOURCE bbc.com.
+[recon-ng][Kio1][bing_domain_web] > options set SOURCE bbc.com
+SOURCE => bbc.com
+[recon-ng][Kio1][bing_domain_web] > run
+
+-------
+BBC.COM
+-------
+[*] URL: https://www.bing.com/search?first=0&q=domain%3Abbc.com
+[recon-ng][Kio1][bing_domain_web] > 
