@@ -1,0 +1,108 @@
+┌──(kali㉿kali)-[~]
+└─$ recon-ng
+[*] Version check disabled.
+
+    _/_/_/    _/_/_/_/    _/_/_/    _/_/_/    _/      _/            _/      _/    _/_/_/
+   _/    _/  _/        _/        _/      _/  _/_/    _/            _/_/    _/  _/       
+  _/_/_/    _/_/_/    _/        _/      _/  _/  _/  _/  _/_/_/_/  _/  _/  _/  _/  _/_/_/
+ _/    _/  _/        _/        _/      _/  _/    _/_/            _/    _/_/  _/      _/ 
+_/    _/  _/_/_/_/    _/_/_/    _/_/_/    _/      _/            _/      _/    _/_/_/    
+
+
+                                          /\
+                                         / \\ /\
+    Sponsored by...               /\  /\/  \\V  \/\
+                                 / \\/ // \\\\\ \\ \/\
+                                // // BLACK HILLS \/ \\
+                               www.blackhillsinfosec.com
+
+                  ____   ____   ____   ____ _____ _  ____   ____  ____
+                 |____] | ___/ |____| |       |   | |____  |____ |
+                 |      |   \_ |    | |____   |   |  ____| |____ |____
+                                   www.practisec.com
+
+                      [recon-ng v5.1.2, Tim Tomes (@lanmaster53)]                       
+
+[4] Recon modules
+[1] Import modules
+[1] Discovery modules
+
+[recon-ng][default] > workspaces load Kio1
+[recon-ng][Kio1] > modules seaarch 
+Interfaces with installed modules
+
+Usage: modules <load|reload|search> [...]
+
+[recon-ng][Kio1] > modules search 
+
+  Discovery
+  ---------
+    discovery/info_disclosure/interesting_files
+
+  Import
+  ------
+    import/nmap
+
+  Recon
+  -----
+    recon/domains-hosts/bing_domain_web
+    recon/domains-hosts/google_site_web
+    recon/domains-hosts/hackertarget
+    recon/domains-hosts/mx_spf_ip
+
+[recon-ng][Kio1] > modules load discovery/info_disclosure/interesting_files
+[recon-ng][Kio1][interesting_files] > info
+
+      Name: Interesting File Finder
+    Author: Tim Tomes (@lanmaster53), thrapt (thrapt@gmail.com), Jay Turla (@shipcod3), and Mark Jeffery
+   Version: 1.2
+
+Description:
+  Checks hosts for interesting files in predictable locations.
+
+Options:
+  Name      Current Value                                           Required  Description
+  --------  -------------                                           --------  -----------
+  CSV_FILE  /home/kali/.recon-ng/data/interesting_files_verify.csv  yes       custom filename map
+  DOWNLOAD  True                                                    yes       download discovered files
+  PORT      80                                                      yes       request port
+  PROTOCOL  http                                                    yes       request protocol
+  SOURCE    default                                                 yes       source of input (see 'info' for details)
+
+Source Options:
+  default        SELECT DISTINCT host FROM hosts WHERE host IS NOT NULL
+  <string>       string representing a single input
+  <path>         path to a file containing a list of inputs
+  query <sql>    database query returning one column of inputs
+
+Comments:
+  * Files: robots.txt, sitemap.xml, sitemap.xml.gz, crossdomain.xml, phpinfo.php, test.php, elmah.axd,
+  server-status, jmx-console/, admin-console/, web-console/
+  * CSV Default: /home/kali/.recon-ng/data/interesting_files_verify.csv
+  * Google Dorks:
+    - inurl:robots.txt ext:txt
+    - inurl:elmah.axd ext:axd intitle:"Error log for"
+    - inurl:server-status "Apache Status"
+
+[recon-ng][Kio1][interesting_files] > options unset source 
+SOURCE => None
+[recon-ng][Kio1][interesting_files] > options set source https://webappsecurity.com
+SOURCE => https://webappsecurity.com
+[recon-ng][Kio1][interesting_files] > options set port 443
+PORT => 443
+[recon-ng][Kio1][interesting_files] > options set protocol https
+PROTOCOL => https
+[recon-ng][Kio1][interesting_files] > run
+[*] https://https://webappsecurity.com:443/robots.txt => Error
+[*] https://https://webappsecurity.com:443/sitemap.xml => Error
+[*] https://https://webappsecurity.com:443/sitemap.xml.gz => Error
+[*] https://https://webappsecurity.com:443/crossdomain.xml => Error
+[*] https://https://webappsecurity.com:443/phpinfo.php => Error
+[*] https://https://webappsecurity.com:443/test.php => Error
+[*] https://https://webappsecurity.com:443/elmah.axd => Error
+[*] https://https://webappsecurity.com:443/server-status => Error
+[*] https://https://webappsecurity.com:443/jmx-console/ => Error
+[*] https://https://webappsecurity.com:443/admin-console/ => Error
+[*] https://https://webappsecurity.com:443/web-console/ => Error
+[*] 0 interesting files found.
+[recon-ng][Kio1][interesting_files] > 
